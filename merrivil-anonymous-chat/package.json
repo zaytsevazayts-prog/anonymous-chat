@@ -1,11 +1,14 @@
 {
   "name": "merrivil-anonymous-chat",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
+  "description": "Merrivil — anonymous chat with gender and age matching",
   "main": "server.js",
   "scripts": {
-    "build": "echo Build complete",
     "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "express": "^4.21.2",
