@@ -2,72 +2,63 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2f7">
-  <meta name="description" content="Merrivil — бесплатный анонимный чат один на один. Общайтесь без регистрации.">
-  <title>Merrivil — анонимный чат</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee5">
+  <meta name="description" content="Merrivil — анонимный пошлый чат 18+ для общения один на один.">
+  <title>Merrivil — анонимный пошлый чат 18+</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Merrivil — главная">
-        <span class="brand-mark">m</span><span class="brand-name">merrivil</span>
-      </a>
+  <main class="app-shell" id="appShell">
+    <header class="topbar" id="topbar">
+      <a class="brand" href="/" aria-label="Merrivil — главная"><span class="brand-mark">m</span><span class="brand-name">merrivil</span></a>
       <div class="live-stats" aria-label="Статистика чата">
         <span><i class="stat-dot purple"></i><b id="onlineCount">—</b><small>онлайн</small></span>
         <span><i class="stat-dot green"></i><b id="chatCount">—</b><small>в диалогах</small></span>
       </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Открыть информацию" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
     </header>
-
     <aside class="menu-panel hidden" id="menuPanel">
-      <a href="#rules">Правила общения</a>
-      <a href="#privacy">Конфиденциальность</a>
-      <a href="#contacts">Контакты</a>
+      <a href="/rules.html">Правила общения</a>
+      <span class="disabled-link" aria-disabled="true">Контакты — скоро</span>
     </aside>
 
     <section class="intro" id="intro">
       <div class="eyebrow"><span class="eyebrow-dot"></span> АНОНИМНО · БЕЗ РЕГИСТРАЦИИ</div>
-      <h1>Новый разговор.<br><span>Новый человек.</span></h1>
-      <p>Случайные собеседники, живое общение и никаких анкет. Просто начни разговор.</p>
-      <button class="primary-btn" id="startBtn">Новый чат <span aria-hidden="true">⌕</span></button>
-      <div class="privacy-note"><span>◈</span> Не сообщайте незнакомцам личные и платёжные данные.</div>
+      <h1>Анонимный<br><span>пошлый чат</span></h1>
+      <p>Случайные собеседники и общение без регистрации. Только для совершеннолетних.</p>
+      <div class="search-settings">
+        <label class="field-label" for="myGender">Ваш пол</label>
+        <select id="myGender" class="field-select"><option value="">Выберите</option><option value="female">Женский</option><option value="male">Мужской</option></select>
+        <label class="field-label" for="myAge">Ваш возраст</label>
+        <select id="myAge" class="field-select"><option value="">Выберите возраст</option></select>
+        <label class="field-label" for="wantedGender">Кого искать</label>
+        <select id="wantedGender" class="field-select"><option value="any">Любого пола</option><option value="female">Девушку</option><option value="male">Парня</option></select>
+        <div class="age-range"><div><label class="field-label" for="ageFrom">Возраст собеседника от</label><select id="ageFrom" class="field-select"></select></div><div><label class="field-label" for="ageTo">до</label><select id="ageTo" class="field-select"></select></div></div>
+      </div>
+      <label class="age-confirm"><input type="checkbox" id="ageConfirm"> <span>Мне исполнилось 18 лет, я подтверждаю, что мне не менее 18 лет, и обязуюсь соблюдать <a href="/rules.html">правила общения</a>.</span></label>
+      <button class="primary-btn" id="startBtn" disabled>Начать поиск <span aria-hidden="true">⌕</span></button>
+      <div class="privacy-note">Не отправляйте личные данные и материалы без согласия получателя.</div>
     </section>
 
     <section class="chat-panel hidden" id="chatPanel" aria-label="Анонимный чат">
       <div class="chat-head">
         <div class="peer">
-          <span class="avatar">?</span>
-          <div><strong>Случайный собеседник</strong><small id="status">Подключение…</small></div>
+          <span class="avatar-wrap"><span class="avatar" id="peerAvatar">?</span><i class="presence-dot" id="presenceDot"></i></span>
+          <div class="peer-copy"><strong id="peerTitle">Случайный собеседник</strong><small id="status">Подключение…</small><small class="peer-code" id="peerCode"></small></div>
         </div>
-        <button class="next-btn" id="nextBtn" disabled><span>⌕</span> Новый чат</button>
+        <button class="close-chat" id="closeChat" aria-label="Закрыть чат" title="Закрыть чат">×</button>
       </div>
-      <div class="messages" id="messages" aria-live="polite">
-        <div class="system-message">Пожалуйста, соблюдайте правила общения.</div>
-      </div>
-      <div class="quick-greetings" id="quickGreetings" hidden>
-        <span class="quick-label">Быстрое приветствие</span>
-        <button type="button" class="greeting-btn" data-greeting="Привет, я Ж">Привет, я Ж</button>
-        <button type="button" class="greeting-btn" data-greeting="Привет, я М">Привет, я М</button>
-      </div>
+      <div class="messages" id="messages" aria-live="polite"><div class="system-message">Пожалуйста, соблюдайте правила общения.</div></div>
       <form class="composer" id="messageForm">
-        <input id="messageInput" type="text" maxlength="1000" placeholder="Напишите сообщение…" autocomplete="off" disabled>
+        <input id="messageInput" type="text" maxlength="1000" placeholder="Написать сообщение…" autocomplete="off" disabled>
         <button type="submit" id="sendBtn" aria-label="Отправить" disabled>➤</button>
       </form>
-      <div class="chat-foot"><span>Будьте осторожны с личной информацией.</span><button id="leaveBtn">Завершить чат</button></div>
+      <div class="chat-foot"><span>Ваш личный код: <b id="myCode">—</b></span><button id="nextBtn" disabled>Новый собеседник</button></div>
     </section>
 
-    <section class="info-strip" id="rules">
-      <div class="info-icon">♡</div><div><strong>Общайтесь уважительно</strong><p>Не отправляйте спам, угрозы, рекламу и нежелательные материалы. При неприятном общении завершите диалог.</p></div>
-    </section>
-    <footer class="footer" id="privacy">
-      <span>© <span id="year"></span> Merrivil</span>
-      <span class="footer-links"><a href="#rules">Правила</a><a href="#privacy">Конфиденциальность</a><a href="#contacts">Контакты</a></span>
-    </footer>
+    <section class="info-strip" id="rulesPreview"><div class="info-icon">♡</div><div><strong>Общайтесь уважительно</strong><p>Запрещены угрозы, шантаж, спам, незаконные материалы и любые сексуальные материалы с участием несовершеннолетних.</p><a href="/rules.html">Читать правила</a></div></section>
+    <footer class="footer"><span>© <span id="year"></span> Merrivil</span><span class="footer-links"><a href="/rules.html">Правила общения</a><span class="disabled-link">Контакты</span></span></footer>
   </main>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/script.js"></script>
