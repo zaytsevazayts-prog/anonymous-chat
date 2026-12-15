@@ -28,13 +28,10 @@
       <h1>Анонимный<br><span>пошлый чат</span></h1>
       <p>Случайные собеседники и общение без регистрации. Только для совершеннолетних.</p>
       <div class="search-settings">
-        <label class="field-label" for="myGender">Ваш пол</label>
-        <select id="myGender" class="field-select"><option value="">Выберите</option><option value="female">Женский</option><option value="male">Мужской</option></select>
-        <label class="field-label" for="myAge">Ваш возраст</label>
-        <select id="myAge" class="field-select"><option value="">Выберите возраст</option></select>
-        <label class="field-label" for="wantedGender">Кого искать</label>
-        <select id="wantedGender" class="field-select"><option value="any">Любого пола</option><option value="female">Девушку</option><option value="male">Парня</option></select>
-        <div class="age-range"><div><label class="field-label" for="ageFrom">Возраст собеседника от</label><select id="ageFrom" class="field-select"></select></div><div><label class="field-label" for="ageTo">до</label><select id="ageTo" class="field-select"></select></div></div>
+        <div class="setting-block"><div class="field-label">Я</div><div class="pill-row" id="myGender"><button type="button" class="pill" data-v="male"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></i><span>Парень</span></button><button type="button" class="pill" data-v="female"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M9 18h6"/></svg></i><span>Девушка</span></button></div></div>
+        <div class="setting-block"><div class="field-label">Мой возраст</div><div class="chip-row" id="myAge"><button type="button" class="chip" data-v="18-21">18–21</button><button type="button" class="chip" data-v="22-25">22–25</button><button type="button" class="chip" data-v="26-39">26–39</button><button type="button" class="chip" data-v="40+">40+</button></div></div>
+        <div class="setting-block"><div class="field-label">Ищу</div><div class="pill-row three" id="wantedGender"><button type="button" class="pill" data-v="male"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></i><span>Парня</span></button><button type="button" class="pill" data-v="female"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M9 18h6"/></svg></i><span>Девушку</span></button><button type="button" class="pill sel" data-v="any"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></i><span>Любого</span></button></div></div>
+        <div class="setting-block"><div class="field-label">Возраст собеседника</div><div class="chip-row five" id="wantedAge"><button type="button" class="chip sel" data-v="any">Любой</button><button type="button" class="chip" data-v="18-21">18–21</button><button type="button" class="chip" data-v="22-25">22–25</button><button type="button" class="chip" data-v="26-39">26–39</button><button type="button" class="chip" data-v="40+">40+</button></div></div>
       </div>
       <label class="age-confirm"><input type="checkbox" id="ageConfirm"> <span>Мне исполнилось 18 лет, я подтверждаю, что мне не менее 18 лет, и обязуюсь соблюдать <a href="/rules.html">правила общения</a>.</span></label>
       <button class="primary-btn" id="startBtn" disabled>Начать поиск <span aria-hidden="true">⌕</span></button>
@@ -47,10 +44,13 @@
           <span class="avatar-wrap"><span class="avatar" id="peerAvatar">?</span><i class="presence-dot" id="presenceDot"></i></span>
           <div class="peer-copy"><strong id="peerTitle">Случайный собеседник</strong><small id="status">Подключение…</small><small class="peer-code" id="peerCode"></small></div>
         </div>
+        <button class="close-chat report-btn" id="reportBtn" aria-label="Пожаловаться" title="Пожаловаться" disabled><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>
         <button class="close-chat" id="closeChat" aria-label="Закрыть чат" title="Закрыть чат">×</button>
       </div>
       <div class="messages" id="messages" aria-live="polite"><div class="system-message">Пожалуйста, соблюдайте правила общения.</div></div>
       <form class="composer" id="messageForm">
+        <button type="button" class="gallery-btn locked" id="galleryBtn" aria-label="Отправить фото" title="Фото" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b class="photo-cd" id="photoCd"></b></button>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <input id="messageInput" type="text" maxlength="1000" placeholder="Написать сообщение…" autocomplete="off" disabled>
         <button type="submit" id="sendBtn" aria-label="Отправить" disabled>➤</button>
       </form>
